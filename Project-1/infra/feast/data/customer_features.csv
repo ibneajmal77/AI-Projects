@@ -1,0 +1,4 @@
+customer_id,avg_amount_30d,std_amount_30d,txn_count_30d,chargeback_ratio_90d,card_age_days,amount_velocity_ratio_30d
+cust-001,120.0,25.0,52,0.02,420,1.8
+cust-test-001,95.0,18.0,37,0.01,180,1.4
+cust-vip-001,340.0,70.0,91,0.005,920,2.1

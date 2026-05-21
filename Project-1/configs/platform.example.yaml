@@ -1,0 +1,132 @@
+project:
+  name: realtime-fraud-detection
+  environment: local
+  region: us-east-1
+
+ingestion:
+  provider: kafka
+  kafka:
+    bootstrap_servers: ["localhost:9092"]
+    topic: transactions
+    consumer_group: fraud-scoring
+  kinesis:
+    stream_name: fraud-transactions
+    region_name: us-east-1
+  event_hub:
+    connection_str: "Endpoint=sb://example/"
+    eventhub_name: fraud-transactions
+
+online_store:
+  provider: redis
+  redis:
+    host: localhost
+    port: 6379
+    db: 0
+    ttl_seconds: 3600
+
+historical_store:
+  primary_provider: postgres
+  feast:
+    repo_path: infra/feast
+    feature_service_name: fraud_features
+  snowflake:
+    account: demo-account
+    user: demo-user
+    password: demo-password
+    warehouse: FRAUD_WH
+    database: FRAUD_DB
+    schema: PUBLIC
+  postgres:
+    dsn: "postgresql+psycopg://postgres:postgres@localhost:5432/fraud"
+
+feature_engineering:
+  batch_provider: pandas
+  stream_provider: flink
+  velocity_windows_minutes: [1, 5, 60]
+
+modeling:
+  primary_model: lightgbm
+  secondary_model: isolation_forest
+  deep_model: autoencoder
+  risk_threshold: 0.72
+  artifact_dir: artifacts
+
+training_platform:
+  provider: sagemaker
+  sagemaker:
+    role_arn: arn:aws:iam::123456789012:role/SageMakerExecutionRole
+  vertex_ai:
+    project_id: demo-project
+    location: us-central1
+  databricks:
+    workspace_url: https://example.cloud.databricks.com
+  azureml:
+    subscription_id: demo-subscription
+    resource_group: fraud-rg
+    workspace_name: fraud-ml
+
+experiment_tracking:
+  provider: mlflow
+  mlflow:
+    tracking_uri: "file:./mlruns"
+    experiment_name: fraud-detection
+  wandb:
+    project: fraud-detection
+    entity: demo-team
+
+model_registry:
+  provider: mlflow
+  mlflow:
+    registered_model_name: fraud-risk-model
+  sagemaker:
+    package_group_name: fraud-risk-model
+
+serving:
+  api_host: 0.0.0.0
+  api_port: 8000
+  grpc_enabled: true
+  max_latency_ms: 100
+
+explainability:
+  provider: shap
+  enabled: true
+  top_k_features: 5
+
+monitoring:
+  evidently:
+    enabled: true
+  arize_phoenix:
+    enabled: true
+    endpoint: http://localhost:6006
+  prometheus:
+    enabled: true
+    port: 9000
+  grafana:
+    dashboard_uid: fraud-overview
+
+drift_detection:
+  provider: evidently
+  feature_drift_threshold: 0.2
+  prediction_drift_threshold: 0.15
+
+orchestration:
+  scheduler: airflow
+  kubeflow:
+    pipeline_name: fraud-retraining
+
+ci_cd:
+  ci_provider: github_actions
+  cd_provider: argocd
+
+infrastructure:
+  container_runtime: docker
+  orchestrator: kubernetes
+  provisioner: terraform
+
+alerting:
+  pagerduty:
+    routing_key: demo-routing-key
+  opsgenie:
+    api_key: demo-api-key
+  slack:
+    webhook_url: https://hooks.slack.com/services/demo

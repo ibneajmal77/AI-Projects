@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2300" viewBox="0 0 1800 2300">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 28px Arial, sans-serif; fill: #111; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #444; }
+      .node { font: 700 16px Arial, sans-serif; fill: #111; }
+      .leaf { font: 400 14px Arial, sans-serif; fill: #111; }
+      .meta { font: 400 12px Arial, sans-serif; fill: #444; }
+      .line { stroke: #111; stroke-width: 2.5; fill: none; }
+      .soft { stroke: #666; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="2300"/>
+  <text class="title" x="50" y="45">Real-Time Fraud Detection Architecture Tree</text>
+  <text class="subtitle" x="50" y="72">Top-to-bottom branching tree showing system layers, tool choices, and config-controlled selection points.</text>
+
+  <text class="node" x="820" y="135">REAL-TIME FRAUD DETECTION</text>
+  <text class="meta" x="785" y="158">project root</text>
+
+  <path class="line" d="M900 180 L900 235"/>
+  <path class="line" d="M300 235 L1500 235"/>
+  <path class="line" d="M300 235 L300 290"/>
+  <path class="line" d="M600 235 L600 290"/>
+  <path class="line" d="M900 235 L900 290"/>
+  <path class="line" d="M1200 235 L1200 290"/>
+  <path class="line" d="M1500 235 L1500 290"/>
+
+  <text class="node" x="215" y="320">Transaction Sources</text>
+  <text class="node" x="520" y="320">Ingestion Layer</text>
+  <text class="node" x="830" y="320">Feature Layer</text>
+  <text class="node" x="1125" y="320">Model + Serving</text>
+  <text class="node" x="1430" y="320">Training + Ops</text>
+
+  <path class="soft" d="M300 345 L300 390"/>
+  <path class="soft" d="M180 390 L420 390"/>
+  <path class="soft" d="M180 390 L180 430"/>
+  <path class="soft" d="M300 390 L300 430"/>
+  <path class="soft" d="M420 390 L420 430"/>
+  <text class="leaf" x="110" y="458">POS / ATM / Branch</text>
+  <text class="leaf" x="253" y="458">Web / Mobile</text>
+  <text class="leaf" x="360" y="458">Gateway / Core Banking</text>
+
+  <path class="soft" d="M600 345 L600 390"/>
+  <path class="soft" d="M430 390 L770 390"/>
+  <path class="soft" d="M430 390 L430 430"/>
+  <path class="soft" d="M600 390 L600 430"/>
+  <path class="soft" d="M770 390 L770 430"/>
+  <text class="leaf" x="363" y="458">Config: ingestion.provider</text>
+  <text class="leaf" x="535" y="458">build_ingestion_provider()</text>
+  <text class="leaf" x="720" y="458">consumer.py</text>
+
+  <path class="soft" d="M430 470 L430 515"/>
+  <path class="soft" d="M600 470 L600 515"/>
+  <path class="soft" d="M770 470 L770 515"/>
+  <path class="soft" d="M320 515 L880 515"/>
+  <path class="soft" d="M320 515 L320 555"/>
+  <path class="soft" d="M510 515 L510 555"/>
+  <path class="soft" d="M690 515 L690 555"/>
+  <path class="soft" d="M880 515 L880 555"/>
+  <text class="leaf" x="250" y="583">Kafka</text>
+  <text class="meta" x="215" y="603">bootstrap_servers, topic, group</text>
+  <text class="leaf" x="438" y="583">Kinesis</text>
+  <text class="meta" x="398" y="603">stream_name, region_name</text>
+  <text class="leaf" x="635" y="583">Event Hub</text>
+  <text class="meta" x="575" y="603">connection_str, eventhub_name</text>
+  <text class="leaf" x="805" y="583">Fallback Buffer</text>
+  <text class="meta" x="780" y="603">local dev mode</text>
+
+  <path class="soft" d="M900 345 L900 390"/>
+  <path class="soft" d="M720 390 L1080 390"/>
+  <path class="soft" d="M720 390 L720 430"/>
+  <path class="soft" d="M900 390 L900 430"/>
+  <path class="soft" d="M1080 390 L1080 430"/>
+  <text class="leaf" x="648" y="458">Online Features</text>
+  <text class="leaf" x="855" y="458">Feature Builder</text>
+  <text class="leaf" x="1008" y="458">Historical Features</text>
+
+  <path class="soft" d="M720 470 L720 515"/>
+  <path class="soft" d="M595 515 L845 515"/>
+  <path class="soft" d="M595 515 L595 555"/>
+  <path class="soft" d="M720 515 L720 555"/>
+  <path class="soft" d="M845 515 L845 555"/>
+  <text class="leaf" x="535" y="583">Config: online_store.provider</text>
+  <text class="leaf" x="698" y="583">Redis</text>
+  <text class="leaf" x="792" y="583">Velocity windows</text>
+  <text class="meta" x="661" y="603">1m / 5m / 60m counts + sums</text>
+
+  <path class="soft" d="M1080 470 L1080 515"/>
+  <path class="soft" d="M930 515 L1230 515"/>
+  <path class="soft" d="M930 515 L930 555"/>
+  <path class="soft" d="M1080 515 L1080 555"/>
+  <path class="soft" d="M1230 515 L1230 555"/>
+  <text class="leaf" x="850" y="583">Config: historical_store.primary_provider</text>
+  <text class="leaf" x="1048" y="583">build_historical_store()</text>
+  <text class="leaf" x="1182" y="583">stores.py</text>
+
+  <path class="soft" d="M930 620 L930 665"/>
+  <path class="soft" d="M1080 620 L1080 665"/>
+  <path class="soft" d="M1230 620 L1230 665"/>
+  <path class="soft" d="M860 665 L1300 665"/>
+  <path class="soft" d="M860 665 L860 705"/>
+  <path class="soft" d="M1080 665 L1080 705"/>
+  <path class="soft" d="M1300 665 L1300 705"/>
+  <text class="leaf" x="805" y="733">Feast</text>
+  <text class="meta" x="768" y="753">local CSV-backed offline data</text>
+  <text class="leaf" x="1045" y="733">Snowflake</text>
+  <text class="meta" x="1007" y="753">customer_features SQL lookup</text>
+  <text class="leaf" x="1265" y="733">PostgreSQL</text>
+  <text class="meta" x="1210" y="753">customer_features SQL lookup</text>
+
+  <path class="soft" d="M900 470 L900 820"/>
+  <text class="leaf" x="820" y="805">Join transaction + online + historical features</text>
+  <path class="soft" d="M900 820 L900 865"/>
+  <path class="soft" d="M710 865 L1090 865"/>
+  <path class="soft" d="M710 865 L710 905"/>
+  <path class="soft" d="M900 865 L900 905"/>
+  <path class="soft" d="M1090 865 L1090 905"/>
+  <text class="leaf" x="635" y="933">Batch Engine</text>
+  <text class="leaf" x="858" y="933">Feature Vector</text>
+  <text class="leaf" x="1020" y="933">Stream Engine</text>
+
+  <path class="soft" d="M710 945 L710 990"/>
+  <path class="soft" d="M615 990 L805 990"/>
+  <path class="soft" d="M615 990 L615 1030"/>
+  <path class="soft" d="M805 990 L805 1030"/>
+  <text class="leaf" x="560" y="1058">pandas</text>
+  <text class="meta" x="530" y="1078">dev/test batch features</text>
+  <text class="leaf" x="765" y="1058">pyspark</text>
+  <text class="meta" x="724" y="1078">contract path for Spark batch</text>
+
+  <path class="soft" d="M1090 945 L1090 990"/>
+  <path class="soft" d="M995 990 L1185 990"/>
+  <path class="soft" d="M995 990 L995 1030"/>
+  <path class="soft" d="M1185 990 L1185 1030"/>
+  <text class="leaf" x="955" y="1058">flink</text>
+  <text class="meta" x="913" y="1078">stream pipeline contract</text>
+  <text class="leaf" x="1142" y="1058">pandas</text>
+  <text class="meta" x="1100" y="1078">local in-process stream path</text>
+
+  <path class="soft" d="M1200 345 L1200 390"/>
+  <path class="soft" d="M1050 390 L1350 390"/>
+  <path class="soft" d="M1050 390 L1050 430"/>
+  <path class="soft" d="M1200 390 L1200 430"/>
+  <path class="soft" d="M1350 390 L1350 430"/>
+  <text class="leaf" x="982" y="458">Model Selection</text>
+  <text class="leaf" x="1170" y="458">Ensemble Scoring</text>
+  <text class="leaf" x="1300" y="458">Explainability</text>
+
+  <path class="soft" d="M1050 470 L1050 515"/>
+  <path class="soft" d="M900 515 L1200 515"/>
+  <path class="soft" d="M900 515 L900 555"/>
+  <path class="soft" d="M1050 515 L1050 555"/>
+  <path class="soft" d="M1200 515 L1200 555"/>
+  <text class="leaf" x="845" y="583">LightGBM</text>
+  <text class="leaf" x="1018" y="583">XGBoost</text>
+  <text class="leaf" x="1130" y="583">fallback: LogisticRegression</text>
+
+  <path class="soft" d="M1200 470 L1200 640"/>
+  <path class="soft" d="M1100 640 L1300 640"/>
+  <path class="soft" d="M1100 640 L1100 680"/>
+  <path class="soft" d="M1200 640 L1200 680"/>
+  <path class="soft" d="M1300 640 L1300 680"/>
+  <text class="leaf" x="1035" y="708">Isolation Forest</text>
+  <text class="leaf" x="1180" y="708">Risk Ensemble</text>
+  <text class="leaf" x="1260" y="708">Autoencoder Contract</text>
+
+  <path class="soft" d="M1350 470 L1350 515"/>
+  <path class="soft" d="M1245 515 L1455 515"/>
+  <path class="soft" d="M1245 515 L1245 555"/>
+  <path class="soft" d="M1455 515 L1455 555"/>
+  <text class="leaf" x="1190" y="583">Config: explainability.provider = shap</text>
+  <text class="leaf" x="1412" y="583">enabled / top_k_features</text>
+
+  <path class="soft" d="M1350 620 L1350 665"/>
+  <path class="soft" d="M1255 665 L1445 665"/>
+  <path class="soft" d="M1255 665 L1255 705"/>
+  <path class="soft" d="M1445 665 L1445 705"/>
+  <text class="leaf" x="1200" y="733">real SHAP path</text>
+  <text class="leaf" x="1390" y="733">deterministic fallback</text>
+
+  <path class="soft" d="M1200 760 L1200 820"/>
+  <text class="leaf" x="1113" y="805">FraudScoringService -> FraudDecision</text>
+  <path class="soft" d="M1200 820 L1200 865"/>
+  <path class="soft" d="M1050 865 L1350 865"/>
+  <path class="soft" d="M1050 865 L1050 905"/>
+  <path class="soft" d="M1200 865 L1200 905"/>
+  <path class="soft" d="M1350 865 L1350 905"/>
+  <text class="leaf" x="985" y="933">decision = approve / review / decline</text>
+  <text class="leaf" x="1165" y="933">risk_score</text>
+  <text class="leaf" x="1315" y="933">explanations</text>
+
+  <path class="soft" d="M1500 345 L1500 390"/>
+  <path class="soft" d="M1300 390 L1700 390"/>
+  <path class="soft" d="M1300 390 L1300 430"/>
+  <path class="soft" d="M1500 390 L1500 430"/>
+  <path class="soft" d="M1700 390 L1700 430"/>
+  <text class="leaf" x="1232" y="458">Serving / Monitoring</text>
+  <text class="leaf" x="1452" y="458">Training Lifecycle</text>
+  <text class="leaf" x="1650" y="458">Deployment / Infra</text>
+
+  <path class="soft" d="M1300 470 L1300 515"/>
+  <path class="soft" d="M1150 515 L1450 515"/>
+  <path class="soft" d="M1150 515 L1150 555"/>
+  <path class="soft" d="M1300 515 L1300 555"/>
+  <path class="soft" d="M1450 515 L1450 555"/>
+  <text class="leaf" x="1086" y="583">FastAPI API</text>
+  <text class="leaf" x="1260" y="583">Monitoring Sinks</text>
+  <text class="leaf" x="1408" y="583">Alert Channels</text>
+
+  <path class="soft" d="M1150 620 L1150 665"/>
+  <path class="soft" d="M1035 665 L1265 665"/>
+  <path class="soft" d="M1035 665 L1035 705"/>
+  <path class="soft" d="M1150 665 L1150 705"/>
+  <path class="soft" d="M1265 665 L1265 705"/>
+  <text class="leaf" x="975" y="733">/health /config /tools /serving</text>
+  <text class="leaf" x="1118" y="733">POST /score</text>
+  <text class="leaf" x="1218" y="733">GET /drift</text>
+
+  <path class="soft" d="M1300 620 L1300 690"/>
+  <path class="soft" d="M1170 690 L1430 690"/>
+  <path class="soft" d="M1170 690 L1170 730"/>
+  <path class="soft" d="M1300 690 L1300 730"/>
+  <path class="soft" d="M1430 690 L1430 730"/>
+  <text class="leaf" x="1128" y="758">Evidently</text>
+  <text class="leaf" x="1270" y="758">Phoenix</text>
+  <text class="leaf" x="1380" y="758">Prometheus</text>
+
+  <path class="soft" d="M1450 620 L1450 690"/>
+  <path class="soft" d="M1320 690 L1580 690"/>
+  <path class="soft" d="M1320 690 L1320 730"/>
+  <path class="soft" d="M1450 690 L1450 730"/>
+  <path class="soft" d="M1580 690 L1580 730"/>
+  <text class="leaf" x="1265" y="758">PagerDuty</text>
+  <text class="leaf" x="1415" y="758">OpsGenie</text>
+  <text class="leaf" x="1545" y="758">Slack</text>
+
+  <path class="soft" d="M1500 470 L1500 840"/>
+  <path class="soft" d="M1380 840 L1620 840"/>
+  <path class="soft" d="M1380 840 L1380 880"/>
+  <path class="soft" d="M1500 840 L1500 880"/>
+  <path class="soft" d="M1620 840 L1620 880"/>
+  <text class="leaf" x="1325" y="908">Airflow / Kubeflow</text>
+  <text class="leaf" x="1460" y="908">MLflow / W&amp;B</text>
+  <text class="leaf" x="1565" y="908">Registry</text>
+
+  <path class="soft" d="M1380 920 L1380 970"/>
+  <path class="soft" d="M1275 970 L1485 970"/>
+  <path class="soft" d="M1275 970 L1275 1010"/>
+  <path class="soft" d="M1485 970 L1485 1010"/>
+  <text class="leaf" x="1212" y="1038">training_platform.provider</text>
+  <text class="leaf" x="1440" y="1038">symbolic job adapters</text>
+
+  <path class="soft" d="M1500 920 L1500 970"/>
+  <path class="soft" d="M1375 970 L1625 970"/>
+  <path class="soft" d="M1375 970 L1375 1010"/>
+  <path class="soft" d="M1500 970 L1500 1010"/>
+  <path class="soft" d="M1625 970 L1625 1010"/>
+  <text class="leaf" x="1335" y="1038">experiment_tracking.provider</text>
+  <text class="leaf" x="1472" y="1038">mlflow</text>
+  <text class="leaf" x="1590" y="1038">wandb</text>
+
+  <path class="soft" d="M1620 920 L1620 970"/>
+  <path class="soft" d="M1520 970 L1720 970"/>
+  <path class="soft" d="M1520 970 L1520 1010"/>
+  <path class="soft" d="M1720 970 L1720 1010"/>
+  <text class="leaf" x="1475" y="1038">model_registry.provider</text>
+  <text class="leaf" x="1682" y="1038">mlflow | sagemaker</text>
+
+  <path class="soft" d="M1700 470 L1700 515"/>
+  <path class="soft" d="M1560 515 L1840 515"/>
+  <path class="soft" d="M1560 515 L1560 555"/>
+  <path class="soft" d="M1700 515 L1700 555"/>
+  <path class="soft" d="M1840 515 L1840 555"/>
+  <text class="leaf" x="1502" y="583">GitHub Actions / ArgoCD</text>
+  <text class="leaf" x="1668" y="583">Docker / Kubernetes</text>
+  <text class="leaf" x="1808" y="583">Terraform</text>
+
+  <path class="soft" d="M1700 620 L1700 690"/>
+  <path class="soft" d="M1575 690 L1825 690"/>
+  <path class="soft" d="M1575 690 L1575 730"/>
+  <path class="soft" d="M1700 690 L1700 730"/>
+  <path class="soft" d="M1825 690 L1825 730"/>
+  <text class="leaf" x="1520" y="758">artifact-level CI/CD scaffold</text>
+  <text class="leaf" x="1660" y="758">runtime deployment target</text>
+  <text class="leaf" x="1795" y="758">provisioning scaffold</text>
+
+  <path class="line" d="M900 1130 L900 1190"/>
+  <path class="line" d="M420 1190 L1380 1190"/>
+  <path class="line" d="M420 1190 L420 1245"/>
+  <path class="line" d="M900 1190 L900 1245"/>
+  <path class="line" d="M1380 1190 L1380 1245"/>
+  <text class="node" x="320" y="1275">Config Control Plane</text>
+  <text class="node" x="820" y="1275">Runtime Service Core</text>
+  <text class="node" x="1260" y="1275">Docs + Introspection</text>
+
+  <path class="soft" d="M420 1300 L420 1345"/>
+  <path class="soft" d="M240 1345 L600 1345"/>
+  <path class="soft" d="M240 1345 L240 1385"/>
+  <path class="soft" d="M420 1345 L420 1385"/>
+  <path class="soft" d="M600 1345 L600 1385"/>
+  <text class="leaf" x="180" y="1413">configs/platform.example.yaml</text>
+  <text class="leaf" x="350" y="1413">config.py models</text>
+  <text class="leaf" x="566" y="1413">load_config()</text>
+
+  <path class="soft" d="M900 1300 L900 1345"/>
+  <path class="soft" d="M720 1345 L1080 1345"/>
+  <path class="soft" d="M720 1345 L720 1385"/>
+  <path class="soft" d="M900 1345 L900 1385"/>
+  <path class="soft" d="M1080 1345 L1080 1385"/>
+  <text class="leaf" x="642" y="1413">FraudScoringService</text>
+  <text class="leaf" x="878" y="1413">MonitoringManager</text>
+  <text class="leaf" x="1025" y="1413">train_and_register()</text>
+
+  <path class="soft" d="M1380 1300 L1380 1345"/>
+  <path class="soft" d="M1200 1345 L1560 1345"/>
+  <path class="soft" d="M1200 1345 L1200 1385"/>
+  <path class="soft" d="M1380 1345 L1380 1385"/>
+  <path class="soft" d="M1560 1345 L1560 1385"/>
+  <text class="leaf" x="1120" y="1413">GET /config /tools /serving</text>
+  <text class="leaf" x="1350" y="1413">tool_catalog.py</text>
+  <text class="leaf" x="1490" y="1413">docs/*.md</text>
+
+  <text class="meta" x="50" y="2250">This tree is intentionally branch-first: start at the root, follow each vertical branch, and read child nodes as specific tools, config selectors, or runtime implementations.</text>
+</svg>
